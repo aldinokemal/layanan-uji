@@ -2,14 +2,27 @@
 
 namespace App\Services;
 
-use RuntimeException;
+use InvalidArgumentException;
 
 // Tarif kalibrasi. Spesifikasi: docs/spec/tarif.md
-// Sengaja belum diimplementasikan: dipakai di demo TDD (Blok 2).
 class TarifKalibrasi
 {
+    private const TARIF_PER_ALAT = [
+        'termometer_gelas' => 250000,
+        'termometer_digital' => 300000,
+        'timbangan_analitik' => 400000,
+        'jangka_sorong' => 150000,
+    ];
+
     public function hitungTarif(string $jenisAlat, int $jumlah): int
     {
-        throw new RuntimeException('hitungTarif belum diimplementasikan');
+        if (! isset(self::TARIF_PER_ALAT[$jenisAlat])) {
+            throw new InvalidArgumentException("Jenis alat tidak dikenal: $jenisAlat");
+        }
+        if ($jumlah < 1) {
+            throw new InvalidArgumentException('Jumlah alat minimal 1');
+        }
+
+        return self::TARIF_PER_ALAT[$jenisAlat] * $jumlah;
     }
 }
