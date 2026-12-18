@@ -60,6 +60,7 @@ class PermohonanRepository
     public function daftar(string $status = 'dalam_pengujian'): LengthAwarePaginator
     {
         return Permohonan::where('status', $status)
+            ->withSum('sampel as jumlah_sampel', 'jumlah')
             ->orderByDesc('tanggal_masuk')
             ->paginate(50)
             ->withQueryString();

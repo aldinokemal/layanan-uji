@@ -16,7 +16,7 @@
                     <td>{{ $p->nama_pemohon }}</td>
                     <td>{{ $p->instansi }}</td>
                     <td>{{ $p->jenis_uji }}</td>
-                    <td class="angka">{{ $p->sampel->sum('jumlah') }}</td>
+                    <td class="angka">{{ $p->jumlah_sampel ?? 0 }}</td>
                     <td>{{ date('j/n/Y', strtotime($p->tanggal_masuk)) }}</td>
                 </tr>
             @endforeach
