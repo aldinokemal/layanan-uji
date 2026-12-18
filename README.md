@@ -48,3 +48,19 @@ git stash -u                    # simpan perubahan demo, atau: git restore . && 
 php artisan migrate:fresh --seed  # skema dan data contoh kembali seperti awal
 php artisan cache:clear           # bug UJI-017 memakai cache database
 ```
+
+## Plugin bbspjikkp-dev (branch `solusi/plugin`)
+
+Di branch ini, skill dan hook sudah dibungkus jadi plugin `bbspjikkp-dev/`, dan root repo berisi marketplace `bbspjikkp-plugins`.
+
+```bash
+claude --plugin-dir ./bbspjikkp-dev          # uji tanpa marketplace
+claude plugin validate .                     # validasi marketplace dan plugin
+```
+
+Pasang dari GitHub (di sesi Claude Code):
+
+```
+/plugin marketplace add https://github.com/aldinokemal/layanan-uji.git#solusi/plugin
+/plugin install bbspjikkp-dev@bbspjikkp-plugins
+```

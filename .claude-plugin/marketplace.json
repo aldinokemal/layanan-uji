@@ -1,0 +1,11 @@
+{
+  "name": "bbspjikkp-plugins",
+  "owner": { "name": "Tim TI" },
+  "plugins": [
+    {
+      "name": "bbspjikkp-dev",
+      "source": "./bbspjikkp-dev",
+      "description": "Standar dev tim"
+    }
+  ]
+}
