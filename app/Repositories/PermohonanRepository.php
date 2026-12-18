@@ -53,7 +53,11 @@ class PermohonanRepository
             $perubahan['tanggal_selesai'] = now();
         }
 
-        return Permohonan::where('kode', $kode)->update($perubahan) === 1;
+        $berubah = Permohonan::where('kode', $kode)->update($perubahan) === 1;
+        // Akar masalah UJI-017: cache detail tidak dibuang setelah status berubah.
+        Cache::forget("permohonan.$kode");
+
+        return $berubah;
     }
 
     // Dipakai halaman daftar permohonan.

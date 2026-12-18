@@ -60,4 +60,15 @@ class PermohonanTest extends TestCase
         $this->assertSame(1, $hasil->total());
         $this->assertSame($kode, $hasil->items()[0]->kode);
     }
+
+    public function test_status_baru_langsung_terlihat_setelah_ubah_status_bug_uji_017(): void
+    {
+        $kode = $this->repo()->buat(self::CONTOH)->kode;
+        $this->repo()->ubahStatus($kode, 'dalam_pengujian');
+        $this->assertSame('dalam_pengujian', $this->repo()->ambil($kode)->status); // detail dibuka, masuk cache
+
+        $this->repo()->ubahStatus($kode, 'selesai_uji');
+
+        $this->assertSame('selesai_uji', $this->repo()->ambil($kode)->status);
+    }
 }
